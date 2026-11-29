@@ -5,7 +5,6 @@ interface Props {
   description: string;
   pubDate: Date;
   contentType: "article" | "interview" | "misc";
-  language: "sve" | "eng";
   tags?: string[];
 }
 
@@ -15,7 +14,6 @@ const {
   description,
   pubDate,
   contentType,
-  language,
   tags = [],
 } = Astro.props;
 
@@ -45,12 +43,6 @@ const formattedDate = new Intl.DateTimeFormat("sv-SE", {
       <span class="meta-separator" aria-hidden="true">
         ·
       </span>
-      <span>{language}</span>
-      {(tags.length > 0 || language) && (
-        <span class="meta-separator" aria-hidden="true">
-          ·
-        </span>
-      )}
       {tags.length > 0 && (
         <span class="article-card-tags" aria-label="Tags">
           {tags.map((tag, index) => (

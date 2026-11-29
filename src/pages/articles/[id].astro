@@ -23,11 +23,15 @@ export async function getStaticPaths() {
           article.data.language === "eng"
             ? getSiblingArticleUrl(article, articles, "sve")
             : undefined,
+        englishUrl:
+          article.data.language === "sve"
+            ? getSiblingArticleUrl(article, articles, "eng")
+            : undefined,
       },
     }));
 }
 
-const { article, swedishUrl } = Astro.props;
+const { article, swedishUrl, englishUrl } = Astro.props;
 const { Content } = await render(article);
 ---
 
@@ -37,6 +41,7 @@ const { Content } = await render(article);
   pubDate={article.data.pubDate}
   language={article.data.language}
   swedishUrl={swedishUrl}
+  englishUrl={englishUrl}
 >
   <Content />
 </ArticleLayout>
