@@ -33,6 +33,8 @@ function remarkUnwrapImages() {
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://storydriven.net",
+  base: "/",
   markdown: {
     processor: unified({
       remarkPlugins: [remarkUnwrapImages],

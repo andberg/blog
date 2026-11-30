@@ -1,6 +1,16 @@
+---
+import { getBaseUrl } from "../utils/article-url";
+
+const baseUrl = getBaseUrl();
+---
+
 <header>
   <div class="header-content">
-    <a class="brand" href="/" aria-label="Andrea Berglund – Art / Architecture">
+    <a
+      class="brand"
+      href={baseUrl}
+      aria-label="Andrea Berglund – Art / Architecture"
+    >
       <span class="brand-title">
         <span class="title-slash" aria-hidden="true">
           /

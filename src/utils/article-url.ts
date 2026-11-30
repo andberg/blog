@@ -1,8 +1,12 @@
 import type { CollectionEntry } from "astro:content";
 
+export function getBaseUrl(): string {
+  return `${import.meta.env.BASE_URL.replace(/\/+$/, "")}/`;
+}
+
 export function getArticleUrl(id: string, url?: string): string {
   const path = (url ?? `articles/${id}`).replace(/^\/+|\/+$/g, "");
-  return `/${path}/`;
+  return `${getBaseUrl()}${path}/`;
 }
 
 export function getSiblingArticleUrl(
@@ -21,7 +25,6 @@ export function getSiblingArticleUrl(
 }
 
 export function getArticleRouteId(id: string, url?: string): string {
-  return getArticleUrl(id, url)
-    .replace(/^\/articles\//, "")
-    .replace(/\/$/, "");
+  const path = (url ?? `articles/${id}`).replace(/^\/+|\/+$/g, "");
+  return path.replace(/^articles\//, "");
 }
