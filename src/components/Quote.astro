@@ -1,9 +1,9 @@
 ---
 interface Props {
   quote: string;
-  cite: string;
+  cite?: string;
   citeUrl?: string;
-  author: string;
+  author?: string;
 }
 
 const { quote, cite, citeUrl, author } = Astro.props;
@@ -15,9 +15,13 @@ const { quote, cite, citeUrl, author } = Astro.props;
     <blockquote cite={citeUrl}>
       <p>{quote}</p>
     </blockquote>
-    <figcaption>
-      — {author}, <cite>{cite}</cite>
-    </figcaption>
+    {(author || cite) && (
+      <figcaption>
+        — {author}
+        {author && cite && ", "}
+        {cite && <cite>{cite}</cite>}
+      </figcaption>
+    )}
   </div>
 </figure>
 
