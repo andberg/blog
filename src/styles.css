@@ -56,14 +56,27 @@ h1 {
 
 h2 {
   font-size: 2rem;
+  margin-top: 2rem;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  font-family: var(--font-body);
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
 }
 
 h4 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  font-family: var(--font-body);
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+p {
+  max-width: 700px;
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
 .semibold {
